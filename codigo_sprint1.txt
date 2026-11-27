@@ -1,0 +1,45 @@
+
+PROYECTO SISTEMAS OPERATIVOS - SPRINT 1
+Grupo: G05 (Trabajo Individual)
+Integrante: Brayan Eduardo López
+
+1. MÁQUINA VIRTUAL GRÁFICA (g05-grafica - Zorin OS 18.1 Core)
+
+
+# 1.1 Verificación de particionado, puntos de montaje y fstab
+date && lsblk && df -h && cat /etc/fstab
+
+# 1.2 Actualización de repositorios e instalación de herramientas solicitadas
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y vim nano git build-essential curl wget openssh-client
+
+# 1.3 Verificación de multitarea y aplicaciones (Capturas 03)
+nano --version
+brave-browser &
+
+# 1.4 Verificación de interfaces de red (NAT + Host-Only) y conexión SSH a g05-consola
+date && ip a
+ping -c 3 192.168.56.102
+ssh brayan@192.168.56.102
+
+
+2. MÁQUINA VIRTUAL CONSOLA (g05-consola - Fedora Server 45)
+
+
+# 2.1 Verificación de particionado manual (biosboot, /, /var, swap, /home) y fstab
+date && lsblk && df -h && cat /etc/fstab
+
+# 2.2 Actualización del sistema e instalación de editores, compiladores y utilidades
+sudo dnf update -y
+sudo dnf install -y vim nano git python3 gcc wget openssh-server
+
+# 2.3 Verificación de versiones instaladas (Captura 06)
+date && vim --version | head -n 1 && nano --version | head -n 1 && git --version && python3 --version && gcc --version | head -n 1 && wget --version | head -n 1
+
+# 2.4 Verificación del servicio SSH activo
+sudo systemctl enable --now sshd
+sudo systemctl status sshd --no-pager
+
+# 2.5 Verificación de interfaces de red (NAT 10.0.2.15 + Host-Only 192.168.56.102) y salida a Internet
+date && ip a
+ping -c 3 google.com
