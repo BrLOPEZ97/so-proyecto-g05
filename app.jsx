@@ -52,7 +52,7 @@ function TarjetaVM({ nombre, so, recursos, particiones, red, snapshot }) {
           <strong>Recursos:</strong> {recursos}
         </li>
         <li>
-          <strong>Particiones:</strong> {particiones}
+          <strong>Particiones y justificación:</strong> {particiones}
         </li>
         <li>
           <strong>Red:</strong> {red}
@@ -130,12 +130,32 @@ const evidenciasSprint1 = [
     titulo: "10. Snapshot instalacion-limpia (g05-consola)",
     archivo: "capturas/10-snapshot-consola.png",
   },
+  {
+    id: 11,
+    titulo: "11. Herramientas make, rsync y curl (g05-consola)",
+    archivo: "capturas/11-consola_herramientas.png",
+  },
+  {
+    id: 12,
+    titulo: "12. Ping de consola hacia gráfica (192.168.56.101)",
+    archivo: "capturas/12-consola_ping_grafica.png",
+  },
+  {
+    id: 13,
+    titulo: "13. Código de sprint YN05-F24Q (g05-grafica)",
+    archivo: "capturas/13-grafica_codigo.png",
+  },
+  {
+    id: 14,
+    titulo: "14. Código de sprint YN05-F24Q (g05-consola)",
+    archivo: "capturas/14-consola_codigo.png",
+  },
 ];
 
 function GaleriaCapturas() {
   return (
     <section style={{ marginTop: "36px" }}>
-      <h2 className="titulo-seccion">Evidencias Fotográficas (10 Capturas)</h2>
+      <h2 className="titulo-seccion">Evidencias Fotográficas (14 Capturas)</h2>
       <div className="grid-vms">
         {evidenciasSprint1.map((item) => (
           <article key={item.id} className="bento-card card-captura">
@@ -189,7 +209,7 @@ function App() {
                 nombre="g05-grafica"
                 so="Zorin OS 18.1 Core"
                 recursos="4096 MB RAM · 2 CPUs · 25 GB Disco"
-                particiones="/, swap, /home"
+                particiones="/ (15 GB para sistema operativo y apps gráficas), swap (2 GB como respaldo de memoria RAM), /home (8 GB para archivos y perfiles de usuario)"
                 red="NAT (10.0.2.15) + Host-Only (192.168.56.101)"
                 snapshot="instalacion-limpia"
               />
@@ -197,7 +217,7 @@ function App() {
                 nombre="g05-consola"
                 so="Fedora Server 45"
                 recursos="2048 MB RAM · 2 CPUs · 25 GB Disco"
-                particiones="biosboot, /, /var (10G), swap, /home"
+                particiones="biosboot (2 MB arranque BIOS), / (9 GB para sistema base y paquetes), /var (10 GB dedicados a logs, contenedores y datos variables), swap (2 GB intercambio), /home (4 GB para scripts y usuario)"
                 red="NAT (10.0.2.15) + Host-Only (192.168.56.102)"
                 snapshot="instalacion-limpia"
               />
@@ -205,14 +225,14 @@ function App() {
 
             <div className="grid-vms" style={{ marginTop: "20px" }}>
               <TarjetaEnlace
-                titulo="Archivo de Comandos"
-                descripcion="Comandos ejecutados en g05-grafica y g05-consola."
+                titulo="Código de Sprint 1"
+                descripcion="Token asignado de verificación (YN05-F24Q) presente en el repo y en el home de ambas VMs."
                 textoBoton="Ver codigo_sprint1.txt"
                 url="codigo_sprint1.txt"
               />
               <TarjetaEnlace
                 titulo="Video de Sustentación"
-                descripcion="Demostración continua de 3 minutos en VirtualBox y SSH."
+                descripcion="Demostración continua de máximo 3 minutos con cámara, nombre y evidencias."
                 textoBoton="Ver video en YouTube"
                 url="PEGA_AQUI_TU_LINK_DE_YOUTUBE"
               />
