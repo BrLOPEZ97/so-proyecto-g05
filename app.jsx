@@ -21,6 +21,13 @@ function Navbar({ sprintActivo, setSprintActivo }) {
           Sprint 1
         </button>
 
+        <button
+          className={sprintActivo === "sprint2" ? "activo" : ""}
+          onClick={() => setSprintActivo("sprint2")}
+        >
+          Sprint 2
+        </button>
+
         <a
           href="https://github.com/BrLOPEZ97/so-proyecto-g05"
           target="_blank"
@@ -152,12 +159,83 @@ const evidenciasSprint1 = [
   },
 ];
 
-function GaleriaCapturas() {
+const evidenciasSprint2 = [
+  {
+    id: 1,
+    titulo: "01. Usuarios, grupo proyecto y permisos SGID en /srv/proyecto",
+    archivo: "capturas/s2_01_usuarios_permisos.png",
+  },
+  {
+    id: 2,
+    titulo: "02. Privilegios sudo (wheel), sudo denegado, chmod y chown",
+    archivo: "capturas/s2_02_sudo_chmod_chown.png",
+  },
+  {
+    id: 3,
+    titulo: "03a. Configuración de firewalld y servicio web en puerto 8080",
+    archivo: "capturas/s2_03a_firewall_estado.png",
+  },
+  {
+    id: 4,
+    titulo:
+      "03b. Pruebas de conectividad curl al puerto 8080 (bloqueado vs permitido)",
+    archivo: "capturas/s2_03b_firewall_curl.png",
+  },
+  {
+    id: 5,
+    titulo: "04a. Acceso remoto SSH mediante llave pública sin contraseña",
+    archivo: "capturas/s2_04a_ssh_sin_clave.png",
+  },
+  {
+    id: 6,
+    titulo: "04b. Actualización de paquetes del sistema con sudo dnf upgrade",
+    archivo: "capturas/s2_04b_dnf_upgrade.png",
+  },
+  {
+    id: 7,
+    titulo: "05. Script gráfico y lanzador .desktop en g05-grafica",
+    archivo: "capturas/s2_05_script_grafico.png",
+  },
+  {
+    id: 8,
+    titulo:
+      "06. Script CLI auditor_cli.sh con validación de argumentos (exit 1 / 0)",
+    archivo: "capturas/s2_06_script_cli.png",
+  },
+  {
+    id: 9,
+    titulo: "07a. Gestión de procesos: proceso zombi (Z) y proceso padre (S)",
+    archivo: "capturas/s2_07a_procesos_zombi.png",
+  },
+  {
+    id: 10,
+    titulo: "07b. Prioridades nice/renice, pgrep, /proc, pstree y estado R",
+    archivo: "capturas/s2_07b_procesos_nice_pstree.png",
+  },
+  {
+    id: 11,
+    titulo: "07c. Suspensión de procesos con señales (kill -STOP, estado T)",
+    archivo: "capturas/s2_07c_procesos_estado_T.png",
+  },
+  {
+    id: 12,
+    titulo:
+      "08a. Grupo docker sin sudo, docker ps y almacenamiento /var/lib/docker",
+    archivo: "capturas/s2_08a_docker_grupo_dir.png",
+  },
+  {
+    id: 13,
+    titulo: "08b. Verificación de Docker Engine (docker version y hello-world)",
+    archivo: "capturas/s2_08b_docker_version_hello.png",
+  },
+];
+
+function GaleriaCapturas({ titulo, lista }) {
   return (
     <section style={{ marginTop: "36px" }}>
-      <h2 className="titulo-seccion">Evidencias Fotográficas (14 Capturas)</h2>
+      <h2 className="titulo-seccion">{titulo}</h2>
       <div className="grid-vms">
-        {evidenciasSprint1.map((item) => (
+        {lista.map((item) => (
           <article key={item.id} className="bento-card card-captura">
             <h4>{item.titulo}</h4>
             <img src={item.archivo} alt={item.titulo} />
@@ -169,7 +247,7 @@ function GaleriaCapturas() {
 }
 
 function App() {
-  const [sprintActivo, setSprintActivo] = React.useState("sprint1");
+  const [sprintActivo, setSprintActivo] = React.useState("sprint2");
 
   return (
     <div>
@@ -238,7 +316,57 @@ function App() {
               />
             </div>
 
-            <GaleriaCapturas />
+            <GaleriaCapturas
+              titulo="Evidencias Fotográficas (14 Capturas)"
+              lista={evidenciasSprint1}
+            />
+          </div>
+        )}
+
+        {sprintActivo === "sprint2" && (
+          <div>
+            <h2 className="titulo-seccion">
+              Sprint 2: Administración, Seguridad, Automatización y Contenedores
+            </h2>
+
+            <div className="grid-vms">
+              <TarjetaVM
+                nombre="g05-grafica"
+                so="Zorin OS 18.1 Core"
+                recursos="Cliente SSH (llave pública) · Lanzador .desktop · Auditoría gráfica"
+                particiones="Verificación de conectividad firewalld (curl :8080), automatización gráfica y código de sprint"
+                red="NAT (10.0.2.15) + Host-Only (192.168.56.101)"
+                snapshot="fin-sprint2"
+              />
+              <TarjetaVM
+                nombre="g05-consola"
+                so="Fedora Server 45"
+                recursos="Usuarios/SGID · sudo/wheel · firewalld · SSH · Bash CLI · Procesos · Docker"
+                particiones="Directorio colaborativo /srv/proyecto (2770) y almacenamiento de contenedores en /var/lib/docker"
+                red="NAT (10.0.2.15) + Host-Only (192.168.56.102)"
+                snapshot="fin-sprint2"
+              />
+            </div>
+
+            <div className="grid-vms" style={{ marginTop: "20px" }}>
+              <TarjetaEnlace
+                titulo="Código de Sprint 2"
+                descripcion="Token asignado de verificación (YN05-UQAR) presente en el repo y en el home de ambas VMs."
+                textoBoton="Ver codigo_sprint2.txt"
+                url="codigo_sprint2.txt"
+              />
+              <TarjetaEnlace
+                titulo="Video de Sustentación Sprint 2"
+                descripcion="Demostración técnica de permisos, firewall, scripts, procesos y Docker."
+                textoBoton="Ver video en YouTube"
+                url="PEGA_AQUI_TU_LINK_DE_YOUTUBE_SPRINT2"
+              />
+            </div>
+
+            <GaleriaCapturas
+              titulo="Evidencias Fotográficas Sprint 2 (13 Capturas)"
+              lista={evidenciasSprint2}
+            />
           </div>
         )}
       </main>
