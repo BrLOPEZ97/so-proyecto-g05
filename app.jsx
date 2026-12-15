@@ -330,9 +330,9 @@ function App() {
               />
               <TarjetaEnlace
                 titulo="Video de Sustentación Sprint 2"
-                descripcion="Demostración continua de máximo 4 minutos con cámara, código en VMs y evidencias."
+                descripcion="Demostración continua con cámara, código en VMs, scripts y evidencias."
                 textoBoton="Ver video en YouTube"
-                url="PEGA_AQUI_TU_LINK_DE_YOUTUBE_SPRINT2"
+                url="https://youtu.be/KZY2vsUm9Bw"
               />
             </div>
 
