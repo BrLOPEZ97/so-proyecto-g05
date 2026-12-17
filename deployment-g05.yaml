@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: g05-deployment
+  name: g05-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: g05-deployment
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: g05-deployment
+    spec:
+      containers:
+        - image: brayanlopez11/g05-ubuntu:1.0
+          name: g05-ubuntu
+          resources: {}
+          command: ["sleep", "infinity"]
