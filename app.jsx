@@ -28,6 +28,13 @@ function Navbar({ sprintActivo, setSprintActivo }) {
           Sprint 2
         </button>
 
+        <button
+          className={sprintActivo === "sprint3" ? "activo" : ""}
+          onClick={() => setSprintActivo("sprint3")}
+        >
+          Sprint 3
+        </button>
+
         <a
           href="https://github.com/BrLOPEZ97/so-proyecto-g05"
           target="_blank"
@@ -197,6 +204,142 @@ const evidenciasSprint2 = [
   },
 ];
 
+const evidenciasSprint3 = [
+  {
+    id: 1,
+    titulo: "00a. Código de Sprint 3 (g05-consola)",
+    archivo: "capturas/s3_00a_codigo_consola.png",
+    comandos: "cat ~/codigo_sprint3.txt && date",
+    explicacion: "Verificación del código de Sprint 3 (YN05-CCTC) almacenado en el directorio personal de la VM de consola.",
+  },
+  {
+    id: 2,
+    titulo: "00b. Código de Sprint 3 (g05-grafica)",
+    archivo: "capturas/s3_00b_codigo_grafica.png",
+    comandos: "cat ~/codigo_sprint3.txt && date",
+    explicacion: "Verificación del código de Sprint 3 (YN05-CCTC) almacenado en el directorio personal de la VM gráfica.",
+  },
+  {
+    id: 3,
+    titulo: "01a. Dockerfile comentado (ubuntu:26.04)",
+    archivo: "capturas/s3_01a_dockerfile.png",
+    comandos: "cat Dockerfile",
+    explicacion: "Dockerfile basado en ubuntu:26.04 que instala git, curl, nano y gcc con apt, crea el usuario sin privilegios g05user y documenta cada instrucción con comentarios.",
+  },
+  {
+    id: 4,
+    titulo: "01b. Construcción y listado de la imagen Docker",
+    archivo: "capturas/s3_01b_build_images.png",
+    comandos: "docker build -t brayanlopez11/g05-ubuntu:1.0 . && docker images",
+    explicacion: "Construcción exitosa de la imagen personalizada y verificación en el repositorio local de imágenes Docker.",
+  },
+  {
+    id: 5,
+    titulo: "02a. Contenedor: docker run",
+    archivo: "capturas/s3_02a_run.png",
+    comandos: "docker run -it -d --name g05-contenedor brayanlopez11/g05-ubuntu:1.0",
+    explicacion: "Crea e inicia un nuevo contenedor en segundo plano con terminal interactiva a partir de la imagen personalizada.",
+  },
+  {
+    id: 6,
+    titulo: "02b. Contenedor: docker ps",
+    archivo: "capturas/s3_02b_ps.png",
+    comandos: "docker ps",
+    explicacion: "Lista los contenedores que se encuentran actualmente en ejecución junto con su ID, imagen y estado.",
+  },
+  {
+    id: 7,
+    titulo: "02c. Contenedor: docker exec",
+    archivo: "capturas/s3_02c_exec.png",
+    comandos: "docker exec g05-contenedor bash -c \"git --version && whoami\"",
+    explicacion: "Ejecuta comandos dentro de un contenedor que ya está corriendo, comprobando herramientas instaladas y el usuario g05user.",
+  },
+  {
+    id: 8,
+    titulo: "02d. Contenedor: docker logs",
+    archivo: "capturas/s3_02d_logs.png",
+    comandos: "docker logs g05-contenedor",
+    explicacion: "Muestra la salida estándar y de errores registrada por el proceso principal del contenedor.",
+  },
+  {
+    id: 9,
+    titulo: "02e. Contenedor: docker inspect",
+    archivo: "capturas/s3_02e_inspect.png",
+    comandos: "docker inspect g05-contenedor",
+    explicacion: "Devuelve en formato JSON la configuración detallada del contenedor: red, estado, usuario, imagen y volúmenes.",
+  },
+  {
+    id: 10,
+    titulo: "02f. Contenedor: docker stop",
+    archivo: "capturas/s3_02f_stop.png",
+    comandos: "docker stop g05-contenedor",
+    explicacion: "Detiene de forma ordenada un contenedor en ejecución enviando la señal SIGTERM.",
+  },
+  {
+    id: 11,
+    titulo: "02g. Contenedor: docker rm",
+    archivo: "capturas/s3_02g_rm.png",
+    comandos: "docker rm g05-contenedor",
+    explicacion: "Elimina un contenedor detenido del sistema para liberar su nombre y recursos asociados.",
+  },
+  {
+    id: 12,
+    titulo: "03a. Docker Hub: publicación con docker push",
+    archivo: "capturas/s3_03a_push.png",
+    comandos: "docker push brayanlopez11/g05-ubuntu:1.0",
+    explicacion: "Publicación de la imagen etiquetada como usuario/nombre:versión en el registro público de Docker Hub.",
+  },
+  {
+    id: 13,
+    titulo: "03b. Docker Hub: eliminación local y descarga con docker pull",
+    archivo: "capturas/s3_03b_pull.png",
+    comandos: "docker rmi brayanlopez11/g05-ubuntu:1.0 && docker pull brayanlopez11/g05-ubuntu:1.0",
+    explicacion: "Comprobación de descarga limpia de la imagen desde Docker Hub tras borrarla del equipo local.",
+  },
+  {
+    id: 14,
+    titulo: "03c. Docker Hub: README público de la imagen",
+    archivo: "capturas/s3_03c_dockerhub_readme.png",
+    comandos: "https://hub.docker.com/r/brayanlopez11/g05-ubuntu",
+    explicacion: "Documentación pública en Docker Hub con el nombre del grupo, distribución base, herramientas instaladas y comando docker run.",
+  },
+  {
+    id: 15,
+    titulo: "04a. Kubernetes: Minikube y kubectl get nodes",
+    archivo: "capturas/s3_04a_nodes.png",
+    comandos: "minikube start --driver=docker && kubectl get nodes",
+    explicacion: "Clúster local Minikube iniciado con driver docker bajo usuario normal (sin sudo ni root) y nodo en estado Ready.",
+  },
+  {
+    id: 16,
+    titulo: "04b. Kubernetes: Deployment con 2 réplicas (kubectl get pods -o wide)",
+    archivo: "capturas/s3_04b_pods_wide.png",
+    comandos: "kubectl apply -f deployment-g05.yaml && kubectl get pods -o wide && date",
+    explicacion: "Despliegue de 2 réplicas usando la imagen de Docker Hub con command: [\"sleep\", \"infinity\"], mostrando IP y nodo de cada pod en Running.",
+  },
+  {
+    id: 17,
+    titulo: "04c. Kubernetes: kubectl exec dentro del pod",
+    archivo: "capturas/s3_04c_exec_pod.png",
+    comandos: "kubectl exec g05-deployment-69b6bffc7f-c7ngw -- bash -c \"git --version && whoami\" && date",
+    explicacion: "Verificación de git version 2.53.0 y usuario sin privilegios g05user ejecutándose dentro del pod.",
+  },
+  {
+    id: 18,
+    titulo: "04d. Kubernetes: escalamiento a 4 réplicas (antes de borrar pod)",
+    archivo: "capturas/s3_04d_scale_antes.png",
+    comandos: "kubectl scale deployment g05-deployment --replicas=4 && kubectl get pods && date",
+    explicacion: "El Deployment escala correctamente de 2 a 4 pods en estado 1/1 Running.",
+  },
+  {
+    id: 19,
+    titulo: "04e. Kubernetes: borrado y autorrecreación del pod",
+    archivo: "capturas/s3_04e_despues_borrar.png",
+    comandos: "kubectl delete pod g05-deployment-69b6bffc7f-c7ngw && kubectl get pods && date",
+    explicacion: "Al eliminar manualmente un pod, el controlador del Deployment (a través del ReplicaSet) detecta que solo hay 3 réplicas frente a las 4 deseadas y crea automáticamente un pod nuevo (g05-deployment-69b6bffc7f-j6wfs) para restaurar el estado deseado.",
+  },
+];
+
 function GaleriaCapturas({ titulo, lista }) {
   return (
     <section style={{ marginTop: "36px" }}>
@@ -224,7 +367,7 @@ function GaleriaCapturas({ titulo, lista }) {
 }
 
 function App() {
-  const [sprintActivo, setSprintActivo] = React.useState("sprint2");
+  const [sprintActivo, setSprintActivo] = React.useState("sprint3");
 
   return (
     <div>
@@ -337,6 +480,73 @@ function App() {
             </div>
 
             <GaleriaCapturas titulo="Evidencias Fotográficas Sprint 2 (13 Capturas)" lista={evidenciasSprint2} />
+          </div>
+        )}
+
+        {sprintActivo === "sprint3" && (
+          <div>
+            <h2 className="titulo-seccion">Sprint 3: Docker, Docker Hub y Kubernetes (Cierre)</h2>
+
+            <div className="grid-vms">
+              <TarjetaVM
+                nombre="g05-consola"
+                so="Fedora Server 45"
+                recursos="3 GB RAM · 2 CPUs · Docker Engine · Minikube (driver docker)"
+                particiones="Imagen personalizada ubuntu:26.04, contenedores interactivos y clúster Kubernetes con 4 réplicas"
+                red="NAT (10.0.2.15) + Host-Only (192.168.56.102)"
+                snapshot="fin-sprint3"
+              />
+              <TarjetaVM
+                nombre="g05-grafica"
+                so="Zorin OS 18.1 Core"
+                recursos="Verificación de código de sprint YN05-CCTC"
+                particiones="Validación del código de entrega en el entorno gráfico"
+                red="NAT (10.0.2.15) + Host-Only (192.168.56.101)"
+                snapshot="fin-sprint3"
+              />
+            </div>
+
+            <div className="grid-vms" style={{ marginTop: "20px" }}>
+              <TarjetaEnlace
+                titulo="Código de Sprint 3"
+                descripcion="Token asignado de verificación (YN05-CCTC) presente en el repo y en el home de ambas VMs."
+                textoBoton="Ver codigo_sprint3.txt"
+                url="codigo_sprint3.txt"
+              />
+              <TarjetaEnlace
+                titulo="Dockerfile"
+                descripcion="Definición comentada de la imagen personalizada basada en ubuntu:26.04 con usuario g05user."
+                textoBoton="Ver Dockerfile"
+                url="https://github.com/BrLOPEZ97/so-proyecto-g05/blob/main/Dockerfile"
+              />
+              <TarjetaEnlace
+                titulo="Deployment YAML"
+                descripcion="Manifiesto Kubernetes con 2 réplicas iniciales y command: [\"sleep\", \"infinity\"]."
+                textoBoton="Ver deployment-g05.yaml"
+                url="https://github.com/BrLOPEZ97/so-proyecto-g05/blob/main/deployment-g05.yaml"
+              />
+              <TarjetaEnlace
+                titulo="Imagen en Docker Hub"
+                descripcion="Repositorio público brayanlopez11/g05-ubuntu:1.0 con README documentado."
+                textoBoton="Abrir Docker Hub ↗"
+                url="https://hub.docker.com/r/brayanlopez11/g05-ubuntu"
+              />
+              <TarjetaEnlace
+                titulo="Video de Sustentación Sprint 3"
+                descripcion="Demostración continua de máximo 5 minutos con cámara, códigos en ambas VMs y evidencias."
+                textoBoton="Ver video en YouTube"
+                url="PEGA_AQUI_TU_LINK_DE_YOUTUBE_SPRINT3"
+              />
+            </div>
+
+            <section className="bento-card" style={{ marginTop: "24px" }}>
+              <h3 style={{ marginBottom: "8px" }}>¿Quién recrea el pod eliminado en Kubernetes?</h3>
+              <p style={{ color: "#c9d1d9", lineHeight: "1.5" }}>
+                El encargado de recrear el pod es el <strong>controlador del Deployment (a través de su ReplicaSet)</strong> en el plano de control de Kubernetes. El ReplicaSet monitorea constantemente el estado actual del clúster y lo compara con el estado deseado (4 réplicas). Al detectar que uno de los pods fue eliminado y solo quedan 3, solicita automáticamente la creación de un nuevo pod para mantener siempre las 4 réplicas en ejecución.
+              </p>
+            </section>
+
+            <GaleriaCapturas titulo="Evidencias Fotográficas Sprint 3 (19 Capturas)" lista={evidenciasSprint3} />
           </div>
         )}
       </main>
