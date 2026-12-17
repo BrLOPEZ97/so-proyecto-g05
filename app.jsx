@@ -251,7 +251,7 @@ const evidenciasSprint3 = [
     id: 7,
     titulo: "02c. Contenedor: docker exec",
     archivo: "capturas/s3_02c_exec.png",
-    comandos: "docker exec g05-contenedor bash -c \"git --version && whoami\"",
+    comandos: 'docker exec g05-contenedor bash -c "git --version && whoami"',
     explicacion: "Ejecuta comandos dentro de un contenedor que ya está corriendo, comprobando herramientas instaladas y el usuario g05user.",
   },
   {
@@ -315,13 +315,13 @@ const evidenciasSprint3 = [
     titulo: "04b. Kubernetes: Deployment con 2 réplicas (kubectl get pods -o wide)",
     archivo: "capturas/s3_04b_pods_wide.png",
     comandos: "kubectl apply -f deployment-g05.yaml && kubectl get pods -o wide && date",
-    explicacion: "Despliegue de 2 réplicas usando la imagen de Docker Hub con command: [\"sleep\", \"infinity\"], mostrando IP y nodo de cada pod en Running.",
+    explicacion: 'Despliegue de 2 réplicas usando la imagen de Docker Hub con command: ["sleep", "infinity"], mostrando IP y nodo de cada pod en Running.',
   },
   {
     id: 17,
     titulo: "04c. Kubernetes: kubectl exec dentro del pod",
     archivo: "capturas/s3_04c_exec_pod.png",
-    comandos: "kubectl exec g05-deployment-69b6bffc7f-c7ngw -- bash -c \"git --version && whoami\" && date",
+    comandos: 'kubectl exec g05-deployment-69b6bffc7f-c7ngw -- bash -c "git --version && whoami" && date',
     explicacion: "Verificación de git version 2.53.0 y usuario sin privilegios g05user ejecutándose dentro del pod.",
   },
   {
@@ -521,7 +521,7 @@ function App() {
               />
               <TarjetaEnlace
                 titulo="Deployment YAML"
-                descripcion="Manifiesto Kubernetes con 2 réplicas iniciales y command: [\"sleep\", \"infinity\"]."
+                descripcion='Manifiesto Kubernetes con 2 réplicas iniciales y command: ["sleep", "infinity"].'
                 textoBoton="Ver deployment-g05.yaml"
                 url="https://github.com/BrLOPEZ97/so-proyecto-g05/blob/main/deployment-g05.yaml"
               />
