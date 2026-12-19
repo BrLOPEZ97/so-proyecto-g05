@@ -535,7 +535,7 @@ function App() {
                 titulo="Video de Sustentación Sprint 3"
                 descripcion="Demostración continua de máximo 5 minutos con cámara, códigos en ambas VMs y evidencias."
                 textoBoton="Ver video en YouTube"
-                url="PEGA_AQUI_TU_LINK_DE_YOUTUBE_SPRINT3"
+                url="https://youtu.be/CteO754Qv7c"
               />
             </div>
 
